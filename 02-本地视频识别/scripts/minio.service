@@ -1,0 +1,21 @@
+[Unit]
+Description=MinIO Object Storage (pigcam)
+Documentation=https://min.io/docs/minio/linux/index.html
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edge
+Group=edge
+WorkingDirectory=/home/edge/minio
+EnvironmentFile=/home/edge/minio/minio.env
+ExecStart=/home/edge/minio/bin/minio server /home/edge/minio/data --address :9000 --console-address :9001
+Restart=always
+RestartSec=5
+LimitNOFILE=65536
+StandardOutput=append:/home/edge/minio/logs/minio-systemd.log
+StandardError=append:/home/edge/minio/logs/minio-systemd.log
+
+[Install]
+WantedBy=multi-user.target

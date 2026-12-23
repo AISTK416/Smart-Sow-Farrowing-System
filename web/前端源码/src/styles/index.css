@@ -1,0 +1,144 @@
+:root {
+  --el-color-primary: #3b82f6;
+  --el-color-primary-light-3: #6aa5f8;
+  --el-color-primary-light-5: #98bffa;
+  --el-color-primary-light-7: #c3d9fc;
+  --el-color-primary-light-8: #dbe8fd;
+  --el-color-primary-light-9: #eff5ff;
+  --el-color-primary-dark-2: #2563eb;
+
+  --app-bg: #f6f8fd;
+  --panel-bg: #ffffff;
+  --sidebar-bg: #16233a;
+  --sidebar-hover: #22324f;
+  --border: #e3e9f4;
+  --text-1: #162033;
+  --text-2: #55617a;
+  --text-3: #8892a6;
+  --radius: 12px;
+  --shadow: 0 1px 2px rgba(20, 32, 48, 0.04), 0 8px 24px rgba(20, 32, 48, 0.04);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--app-bg);
+  color: var(--text-1);
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px 0;
+}
+
+.panel-title {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.2px;
+}
+
+.panel-sub {
+  font-size: 12px;
+  color: var(--text-3);
+  margin-top: 4px;
+  font-weight: 400;
+}
+
+.page {
+  padding: 20px 24px 32px;
+}
+
+.page-title {
+  font-size: 20px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.page-desc {
+  color: var(--text-2);
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.grid {
+  display: grid;
+  gap: 16px;
+}
+
+.mono {
+  font-family: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+}
+
+.muted {
+  color: var(--text-3);
+}
+
+.el-table {
+  --el-table-border-color: var(--border);
+  --el-table-header-bg-color: #f7f9fd;
+  --el-table-header-text-color: var(--text-2);
+  font-size: 13px;
+}
+
+.el-table th.el-table__cell {
+  font-weight: 500;
+}
+
+.el-card,
+.el-drawer,
+.el-dialog {
+  border-radius: var(--radius);
+}
+
+.scroll-y {
+  overflow-y: auto;
+}
+
+.scroll-y::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.scroll-y::-webkit-scrollbar-thumb {
+  background: #cfd6de;
+  border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------- 窄屏通用 */
+/* 任何视口下都不要出现整页横向滚动；宽表格自己内部滚 */
+html, body, #app { max-width: 100%; overflow-x: hidden; }
+
+@media (max-width: 768px) {
+  .page { padding: 14px 12px 28px; max-width: 100%; overflow-x: hidden; }
+  .panel-head { padding-left: 14px; padding-right: 14px; }
+  /* 宽表格在小屏上横滚，不要挤压列宽把文字压碎 */
+  .el-table { font-size: 12px; }
+  .el-dialog { width: 92% !important; }
+  .el-drawer { width: 100% !important; }
+}

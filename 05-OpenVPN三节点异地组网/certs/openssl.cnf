@@ -1,0 +1,22 @@
+[ req ]
+default_bits = 2048
+distinguished_name = dn
+prompt = no
+x509_extensions = v3_ca
+
+[ dn ]
+CN = OpenVPN-CA
+
+[ v3_ca ]
+basicConstraints = critical,CA:TRUE
+keyUsage = critical,keyCertSign,cRLSign
+
+[ v3_server ]
+basicConstraints = CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = serverAuth
+
+[ v3_client ]
+basicConstraints = CA:FALSE
+keyUsage = critical,digitalSignature,keyEncipherment
+extendedKeyUsage = clientAuth

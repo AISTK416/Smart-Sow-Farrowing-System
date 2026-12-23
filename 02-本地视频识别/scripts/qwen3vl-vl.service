@@ -1,0 +1,17 @@
+[Unit]
+Description=Qwen3-VL OpenAI-compatible server (EC5500)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edge
+WorkingDirectory=/home/edge/qwen3vl
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/home/edge/qwen3vl/venv/bin/python /home/edge/qwen3vl/vl_server.py --host 127.0.0.1 --port 8000
+Restart=always
+RestartSec=5
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
