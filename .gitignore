@@ -12,8 +12,8 @@ logs/
 *.zip
 *.rar
 *.tar.gz
-05-OpenVPN三节点异地组网/certs/*.key
-05-OpenVPN三节点异地组网/certs/*.csr
-05-OpenVPN三节点异地组网/certs/*.ovpn
-05-OpenVPN三节点异地组网/certs/*.srl
-05-OpenVPN三节点异地组网/certs/ta.key
+OpenVPN三节点异地组网/certs/*.key
+OpenVPN三节点异地组网/certs/*.csr
+OpenVPN三节点异地组网/certs/*.ovpn
+OpenVPN三节点异地组网/certs/*.srl
+OpenVPN三节点异地组网/certs/ta.key
